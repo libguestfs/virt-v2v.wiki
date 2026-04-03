@@ -62,7 +62,19 @@ So that would would map to existing libvirt XML schema like so:
 </domain>
 ```
 
+## forklift-log-inspector
 
++ code: https://github.com/mnecas/forklift-log-inspector
++ web app: https://mnecas.github.io/forklift-log-inspector/
 
+This is an app from the forklift/MTV team that helps make sense of virt-v2v logs.
+Upload a log file from a QE filed bug and play around with it.
+If there's false positives flagged for errors, consider fixing those.
 
+### improve nbdkit line identifying
+
+In virt-v2v logs for local libvirt conversions, nbdkit lines are prefixed like 'nbdkit[in]:' and 'nbdkit[out]:'.
+The log viewer does not seem to expect the `[in]` and `[out]` pieces.
+Some regex probably needs to be extended.
+Grab logs from a local libvirt virt-v2v conversion and and you'll see the
 
