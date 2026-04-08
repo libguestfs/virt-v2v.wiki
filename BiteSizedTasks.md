@@ -14,20 +14,6 @@ This can happen during review, rjones and crobinso can help
   + code: https://github.com/mnecas/forklift-log-inspector
 
 
-### `debug ()` output should have "virt-v2v: debug: " prefix
-  + similar to warning () and info () implementations
-  + this is in common/ code (https://github.com/libguestfs/libguestfs-common)
-
-### `debug ()` call in `external_command ()` should have a 'running: ' prefix
-  + similarly this is shared code in common/
-  + example: `rm -rf` calls that are unannotated at end of virt-v2v debug output
-
-### libguestfs: set appliance/init `PS4`
-
-Run `guestfish -v -x ...` and every `+ ` prefixed line after `Starting /init script` is coming from `set -x` in libguestfs appliance/init.
-We could improve the trace output to be more self describing by setting (untested) PS4 variable, like PS4="/init: ".
-Possibly even with bash line number and/or filename support.
-
 ### uninteresting guestfsd: error: messages in log output
 
 See https://github.com/libguestfs/virt-v2v/issues/150
